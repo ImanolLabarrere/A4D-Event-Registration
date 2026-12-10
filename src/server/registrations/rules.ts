@@ -1,6 +1,7 @@
 export type RegistrationDecision = "OK" | "PAST" | "CLOSED" | "DUPLICATE" | "FULL";
 export type CancelDecision = "OK" | "ALREADY_CANCELLED" | "PAST";
 export type WaitlistDecision = "OK" | "PAST" | "CLOSED" | "DUPLICATE" | "NOT_FULL" | "WAITLIST_FULL";
+export type CheckInDecision = "OK" | "EVENT_NOT_PUBLISHED" | "NOT_CONFIRMED" | "ALREADY_CHECKED_IN";
 
 // Precedence: PAST (BR-05) > CLOSED (F-10/D-15) > DUPLICATE (BR-03) > FULL (BR-04).
 export function decideRegistration(input: {
@@ -55,5 +56,17 @@ export function decideWaitlist(input: {
   if (input.confirmedCount < input.capacity) return "NOT_FULL";
   const maxWaitlist = computeWaitlistCapacity(input.capacity);
   if (maxWaitlist <= 0 || input.waitlistedCount >= maxWaitlist) return "WAITLIST_FULL";
+  return "OK";
+}
+
+// F-11 / D-16: only CONFIRMED registrations on PUBLISHED events not yet checked in may check in.
+export function canCheckIn(input: {
+  eventStatus: string;
+  regStatus: string;
+  checkedInAt: Date | null;
+}): CheckInDecision {
+  if (input.eventStatus !== "PUBLISHED") return "EVENT_NOT_PUBLISHED";
+  if (input.regStatus !== "CONFIRMED") return "NOT_CONFIRMED";
+  if (input.checkedInAt !== null) return "ALREADY_CHECKED_IN";
   return "OK";
 }
