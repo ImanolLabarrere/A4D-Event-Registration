@@ -1,0 +1,182 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.0 [39m[90mC:/Users/imano/A4D-Event-Registration[39m
+
+ [31m❯[39m tests/integration/cancel.test.ts [2m([22m[2m7 tests[22m[2m | [22m[31m5 failed[39m[2m)[22m[33m 764[2mms[22m[39m
+   [31m❯[39m TEST-702..708 / F-07: Cancel registration [2m(7)[22m
+[31m     [31m×[31m TEST-702 / AC-701: participant cancels own CONFIRMED registration and releases spot[39m[32m 113[2mms[22m[39m
+[31m     [31m×[31m TEST-703 / AC-702: participant cancels own WAITLISTED registration[39m[32m 15[2mms[22m[39m
+[31m     [31m×[31m TEST-704 / AC-703: rejects cancelling already CANCELLED registration with 409 ALREADY_CANCELLED[39m[32m 14[2mms[22m[39m
+[31m     [31m×[31m TEST-705 / AC-704: rejects cancelling past event with 409 EVENT_IN_PAST[39m[32m 15[2mms[22m[39m
+[31m     [31m×[31m TEST-706 / AC-705 (BR-03): prevents re-registration after cancellation[39m[32m 39[2mms[22m[39m
+     [32m✓[39m TEST-707 / AC-706, AC-708: another participant or unknown/malformed id gets identical 404[32m 76[2mms[22m[39m
+     [32m✓[39m TEST-708 / AC-707: organizer gets 403, anonymous gets 401[32m 21[2mms[22m[39m
+ [31m❯[39m tests/unit/cancel-unit.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[32m 13[2mms[22m[39m
+   [31m❯[39m TEST-701 / AC-701, 703, 704: decideCancel unit rules (F-07) [2m(3)[22m
+[31m     [31m×[31m allows cancelling CONFIRMED and WAITLISTED on future events[39m[32m 9[2mms[22m[39m
+[31m     [31m×[31m rejects ALREADY_CANCELLED before PAST or OK[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m rejects PAST when event has started or starts now[39m[32m 1[2mms[22m[39m
+node.exe : 
+Au caractère Ligne:1 : 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 8 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/integration/cancel.test.ts[2m > [22mTEST-702..708 / F-07: Cancel registration[2m > 
+[22mTEST-702 / AC-701: participant cancels own CONFIRMED registration and releases spot
+[31m[1mAssertionError[22m: expected 404 to be 200 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/cancel.test.ts:[2m64:30[22m[39m
+    [90m 62|[39m
+    [90m 63|[39m     const cancelRes = await request(app).post(`/api/registrations/${re…
+    [90m 64|[39m     [34mexpect[39m(cancelRes[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m200[39m)[33m;[39m
+    [90m   |[39m                              [31m^[39m
+    [90m 65|[39m     
+[34mexpect[39m(cancelRes[33m.[39mbody[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m"CANCELLED"[39m)[33m;[39m
+    [90m 66|[39m     
+[34mexpect[39m(cancelRes[33m.[39mbody[33m.[39mpromotedRegistrationId)[33m.[39m[34mtoBeNull[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/cancel.test.ts[2m > [22mTEST-702..708 / F-07: Cancel registration[2m > 
+[22mTEST-703 / AC-702: participant cancels own WAITLISTED registration
+[31m[1mAssertionError[22m: expected 404 to be 200 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/cancel.test.ts:[2m82:30[22m[39m
+    [90m 80|[39m
+    [90m 81|[39m     const cancelRes = await request(app).post(`/api/registrations/${re…
+    [90m 82|[39m     [34mexpect[39m(cancelRes[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m200[39m)[33m;[39m
+    [90m   |[39m                              [31m^[39m
+    [90m 83|[39m     
+[34mexpect[39m(cancelRes[33m.[39mbody[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m"CANCELLED"[39m)[33m;[39m
+    [90m 84|[39m     
+[34mexpect[39m(cancelRes[33m.[39mbody[33m.[39mpromotedRegistrationId)[33m.[39m[34mtoBeNull[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/cancel.test.ts[2m > [22mTEST-702..708 / F-07: Cancel registration[2m > 
+[22mTEST-704 / AC-703: rejects cancelling already CANCELLED registration with 409 ALREADY_CANCELLED
+[31m[1mAssertionError[22m: expected 404 to be 409 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 409[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/cancel.test.ts:[2m94:24[22m[39m
+    [90m 92|[39m
+    [90m 93|[39m     const res = await request(app).post(`/api/registrations/${reg.id}/…
+    [90m 94|[39m     [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m409[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m 95|[39m     [34mexpect[39m(res[33m.[39mbody[33m.[39merror[33m.[39mcode)[33m.[39m[34mtoBe[39m([3
+2m"ALREADY_CANCELLED"[39m)[33m;[39m
+    [90m 96|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/cancel.test.ts[2m > [22mTEST-702..708 / F-07: Cancel registration[2m > 
+[22mTEST-705 / AC-704: rejects cancelling past event with 409 EVENT_IN_PAST
+[31m[1mAssertionError[22m: expected 404 to be 409 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 409[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/cancel.test.ts:[2m105:24[22m[39m
+    [90m103|[39m
+    [90m104|[39m     const res = await request(app).post(`/api/registrations/${reg.id}/…
+    [90m105|[39m     [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m409[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m106|[39m     [34mexpect[39m(res[33m.[39mbody[33m.[39merror[33m.[39mcode)[33m.[39m[34mtoBe[39m([3
+2m"EVENT_IN_PAST"[39m)[33m;[39m
+    [90m107|[39m     expect((await prisma.registration.findUniqueOrThrow({ where: { id:…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/cancel.test.ts[2m > [22mTEST-702..708 / F-07: Cancel registration[2m > 
+[22mTEST-706 / AC-705 (BR-03): prevents re-registration after cancellation
+[31m[1mAssertionError[22m: expected 404 to be 200 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/cancel.test.ts:[2m115:121[22m[39m
+    [90m113|[39m     [34mexpect[39m(regRes[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m201[39m)[33m;[39m
+    [90m114|[39m
+    [90m115|[39m     expect((await request(app).post(`/api/registrations/${regRes.body.…
+    [90m   |[39m                                                                                                     
+                    [31m^[39m
+    [90m116|[39m
+    [90m117|[39m     const reReg = await request(app).post(`/api/events/${ev.id}/regist…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/cancel-unit.test.ts[2m > [22mTEST-701 / AC-701, 703, 704: decideCancel unit 
+rules (F-07)[2m > [22mallows cancelling CONFIRMED and WAITLISTED on future events
+[31m[1mTypeError[22m: decideCancel is not a function[39m
+[36m [2m❯[22m tests/unit/cancel-unit.test.ts:[2m10:12[22m[39m
+    [90m  8|[39m describe("TEST-701 / AC-701, 703, 704: decideCancel unit rules (F-07)"…
+    [90m  9|[39m   it("allows cancelling CONFIRMED and WAITLISTED on future events", ()…
+    [90m 10|[39m     expect(decideCancel({ status: "CONFIRMED", startsAt: future, now }…
+    [90m   |[39m            [31m^[39m
+    [90m 11|[39m     expect(decideCancel({ status: "WAITLISTED", startsAt: future, now …
+    [90m 12|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/cancel-unit.test.ts[2m > [22mTEST-701 / AC-701, 703, 704: decideCancel unit 
+rules (F-07)[2m > [22mrejects ALREADY_CANCELLED before PAST or OK
+[31m[1mTypeError[22m: decideCancel is not a function[39m
+[36m [2m❯[22m tests/unit/cancel-unit.test.ts:[2m15:12[22m[39m
+    [90m 13|[39m
+    [90m 14|[39m   [34mit[39m([32m"rejects ALREADY_CANCELLED before PAST or OK"[39m[33m,[39m () [33m=>[39m {
+    [90m 15|[39m     expect(decideCancel({ status: "CANCELLED", startsAt: future, now }…
+    [90m   |[39m            [31m^[39m
+    [90m 16|[39m     expect(decideCancel({ status: "CANCELLED", startsAt: past, now }))…
+    [90m 17|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/cancel-unit.test.ts[2m > [22mTEST-701 / AC-701, 703, 704: decideCancel unit 
+rules (F-07)[2m > [22mrejects PAST when event has started or starts now
+[31m[1mTypeError[22m: decideCancel is not a function[39m
+[36m [2m❯[22m tests/unit/cancel-unit.test.ts:[2m20:12[22m[39m
+    [90m 18|[39m
+    [90m 19|[39m   [34mit[39m([32m"rejects PAST when event has started or starts now"[39m[33m,[39m () 
+[33m=>[39m {
+    [90m 20|[39m     expect(decideCancel({ status: "CONFIRMED", startsAt: past, now }))…
+    [90m   |[39m            [31m^[39m
+    [90m 21|[39m     expect(decideCancel({ status: "CONFIRMED", startsAt: now, now })).…
+
+    [90m 22|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 15:37:01
+[2m   Duration [22m 2.65s[2m (import 47%, tests 40%, transform 11%, setup 2%, worker 1%)[22m
+
+[2m    Isolate [22m [33m2 workers spawned[39m[2m · ~307ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~307ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

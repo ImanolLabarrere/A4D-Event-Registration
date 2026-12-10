@@ -2,6 +2,7 @@ import { Router } from "express";
 import { db } from "../db/client";
 import { requireAuth, requireRole } from "../auth/middleware";
 import { computeRemainingPlaces } from "./browse";
+import { computeWaitlistCapacity } from "../registrations/rules";
 
 export const eventsRouter = Router();
 
@@ -17,22 +18,29 @@ function formatEvent(event: {
   startsAt: Date;
   capacity: number;
   status: string;
+  registrationDeadline: Date | null;
   registrations: { status: string }[];
 }) {
   const confirmedCount = event.registrations.filter((r) => r.status === "CONFIRMED").length;
+  const waitlistedCount = event.registrations.filter((r) => r.status === "WAITLISTED").length;
+  const waitlistCapacity = computeWaitlistCapacity(event.capacity);
   return {
     id: event.id,
     title: event.title,
     startsAt: event.startsAt,
     capacity: event.capacity,
     status: event.status,
+    registrationDeadline: event.registrationDeadline,
     confirmedCount,
     remainingPlaces: computeRemainingPlaces(event.capacity, confirmedCount),
+    waitlistedCount,
+    waitlistCapacity,
+    remainingWaitlistPlaces: computeRemainingPlaces(waitlistCapacity, waitlistedCount),
   };
 }
 
 const withRegistrations = {
-  registrations: { where: { status: "CONFIRMED" }, select: { status: true } },
+  registrations: { where: { status: { in: ["CONFIRMED", "WAITLISTED"] } }, select: { status: true } },
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -89,6 +97,10 @@ eventsRouter.get("/:id/registrations", requireRole("ORGANIZER"), async (req, res
     return;
   }
 
+  const waitlistedCount = await db.registration.count({
+    where: { eventId: event.id, status: "WAITLISTED" },
+  });
+
   res.status(200).json({
     event: {
       id: event.id,
@@ -97,6 +109,7 @@ eventsRouter.get("/:id/registrations", requireRole("ORGANIZER"), async (req, res
       capacity: event.capacity,
     },
     confirmedCount: event.registrations.length,
+    waitlistedCount,
     registrations: event.registrations.map((r) => ({
       id: r.id,
       status: r.status,

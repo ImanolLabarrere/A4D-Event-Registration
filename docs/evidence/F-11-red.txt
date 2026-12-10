@@ -1,0 +1,181 @@
+
+ RUN  v5.1.0 /home/xavier/repoGIT/A4D-Event-Registration
+
+ ❯ tests/integration/checkin.test.ts (6 tests | 6 failed) 967ms
+   ❯ TEST-1102..1107 / F-11: Participant check-in (6)
+     × TEST-1102 / AC-1101, AC-1107: owner checks in CONFIRMED registration, persists checkedInAt, enforces privacy 113ms
+     × TEST-1103 / AC-1102: rejects duplicate check-in with 409 ALREADY_CHECKED_IN and preserves timestamp 18ms
+     × TEST-1104 / AC-1103: rejects WAITLISTED and CANCELLED registrations with 409 NOT_CONFIRMED 19ms
+     × TEST-1105 / AC-1104: rejects check-in on DRAFT event with 409 EVENT_NOT_PUBLISHED 18ms
+     × TEST-1106 / AC-1105: returns identical 404 NOT_FOUND for non-owner organizer, mismatched event/reg, unknown UUID, and malformed ID 57ms
+     × TEST-1107 / AC-1106: participant receives 403 FORBIDDEN and anonymous receives 401 UNAUTHENTICATED 15ms
+ ❯ tests/unit/checkin-unit.test.ts (4 tests | 4 failed) 10ms
+   ❯ TEST-1101 / AC-1101..1104: canCheckIn unit rules (F-11) (4)
+     × returns OK for CONFIRMED registration on a PUBLISHED event not yet checked in 6ms
+     × rejects DRAFT events with EVENT_NOT_PUBLISHED before status/duplicate checks 1ms
+     × rejects WAITLISTED and CANCELLED registrations with NOT_CONFIRMED 1ms
+     × rejects duplicate check-in with ALREADY_CHECKED_IN 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/checkin.test.ts > TEST-1102..1107 / F-11: Participant check-in > TEST-1102 / AC-1101, AC-1107: owner checks in CONFIRMED registration, persists checkedInAt, enforces privacy
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/integration/checkin.test.ts:73:24
+     71|       .set("Cookie", org1.cookie);
+     72|
+     73|     expect(res.status).toBe(200);
+       |                        ^
+     74|     expect(res.body.id).toBe(reg.id);
+     75|     expect(res.body.eventId).toBe(ev.id);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/integration/checkin.test.ts > TEST-1102..1107 / F-11: Participant check-in > TEST-1103 / AC-1102: rejects duplicate check-in with 409 ALREADY_CHECKED_IN and preserves timestamp
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/integration/checkin.test.ts:102:24
+    100|       .set("Cookie", org1.cookie);
+    101|
+    102|     expect(res.status).toBe(409);
+       |                        ^
+    103|     expect(res.body.error.code).toBe("ALREADY_CHECKED_IN");
+    104|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/integration/checkin.test.ts > TEST-1102..1107 / F-11: Participant check-in > TEST-1104 / AC-1103: rejects WAITLISTED and CANCELLED registrations with 409 NOT_CONFIRMED
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/integration/checkin.test.ts:121:23
+    119|       .post(`/api/events/${ev.id}/registrations/${wlReg.id}/check-in`)
+    120|       .set("Cookie", org1.cookie);
+    121|     expect(r1.status).toBe(409);
+       |                       ^
+    122|     expect(r1.body.error.code).toBe("NOT_CONFIRMED");
+    123|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/integration/checkin.test.ts > TEST-1102..1107 / F-11: Participant check-in > TEST-1105 / AC-1104: rejects check-in on DRAFT event with 409 EVENT_NOT_PUBLISHED
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/integration/checkin.test.ts:146:24
+    144|       .set("Cookie", org1.cookie);
+    145|
+    146|     expect(res.status).toBe(409);
+       |                        ^
+    147|     expect(res.body.error.code).toBe("EVENT_NOT_PUBLISHED");
+    148|     const row = await prisma.registration.findUniqueOrThrow({ where: {…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/integration/checkin.test.ts > TEST-1102..1107 / F-11: Participant check-in > TEST-1106 / AC-1105: returns identical 404 NOT_FOUND for non-owner organizer, mismatched event/reg, unknown UUID, and malformed ID
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ tests/integration/checkin.test.ts:180:29
+    178|     for (const res of [nonOwner, mismatchedReg, unknownEvent, unknownR…
+    179|       expect(res.status).toBe(404);
+    180|       expect(res.body.error.code).toBe("NOT_FOUND");
+       |                             ^
+    181|       expect(JSON.stringify(res.body)).not.toContain("@example.test");
+    182|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/integration/checkin.test.ts > TEST-1102..1107 / F-11: Participant check-in > TEST-1107 / AC-1106: participant receives 403 FORBIDDEN and anonymous receives 401 UNAUTHENTICATED
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/integration/checkin.test.ts:196:28
+    194|       .post(`/api/events/${ev.id}/registrations/${reg.id}/check-in`)
+    195|       .set("Cookie", part1.cookie);
+    196|     expect(partRes.status).toBe(403);
+       |                            ^
+    197|     expect(partRes.body.error.code).toBe("FORBIDDEN");
+    198|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/unit/checkin-unit.test.ts > TEST-1101 / AC-1101..1104: canCheckIn unit rules (F-11) > returns OK for CONFIRMED registration on a PUBLISHED event not yet checked in
+TypeError: canCheckIn is not a function
+ ❯ tests/unit/checkin-unit.test.ts:15:7
+     13|   it("returns OK for CONFIRMED registration on a PUBLISHED event not y…
+     14|     expect(
+     15|       canCheckIn({
+       |       ^
+     16|         eventStatus: "PUBLISHED",
+     17|         regStatus: "CONFIRMED",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/unit/checkin-unit.test.ts > TEST-1101 / AC-1101..1104: canCheckIn unit rules (F-11) > rejects DRAFT events with EVENT_NOT_PUBLISHED before status/duplicate checks
+TypeError: canCheckIn is not a function
+ ❯ tests/unit/checkin-unit.test.ts:25:7
+     23|   it("rejects DRAFT events with EVENT_NOT_PUBLISHED before status/dupl…
+     24|     expect(
+     25|       canCheckIn({
+       |       ^
+     26|         eventStatus: "DRAFT",
+     27|         regStatus: "CONFIRMED",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/unit/checkin-unit.test.ts > TEST-1101 / AC-1101..1104: canCheckIn unit rules (F-11) > rejects WAITLISTED and CANCELLED registrations with NOT_CONFIRMED
+TypeError: canCheckIn is not a function
+ ❯ tests/unit/checkin-unit.test.ts:42:7
+     40|   it("rejects WAITLISTED and CANCELLED registrations with NOT_CONFIRME…
+     41|     expect(
+     42|       canCheckIn({
+       |       ^
+     43|         eventStatus: "PUBLISHED",
+     44|         regStatus: "WAITLISTED",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/unit/checkin-unit.test.ts > TEST-1101 / AC-1101..1104: canCheckIn unit rules (F-11) > rejects duplicate check-in with ALREADY_CHECKED_IN
+TypeError: canCheckIn is not a function
+ ❯ tests/unit/checkin-unit.test.ts:59:7
+     57|   it("rejects duplicate check-in with ALREADY_CHECKED_IN", () => {
+     58|     expect(
+     59|       canCheckIn({
+       |       ^
+     60|         eventStatus: "PUBLISHED",
+     61|         regStatus: "CONFIRMED",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  10 failed (10)
+   Start at  19:39:55
+   Duration  1.78s (tests 69%, import 21%, transform 7%, setup 2%, worker 1%)
+

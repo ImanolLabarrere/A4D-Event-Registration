@@ -1,0 +1,181 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.0 [39m[90mC:/Users/imano/A4D-Event-Registration[39m
+
+ [31m❯[39m tests/integration/waitlist.test.ts [2m([22m[2m6 tests[22m[2m | [22m[31m6 failed[39m[2m)[22m[33m 3039[2mms[22m[39m
+   [31m❯[39m TEST-802..807 / F-08: Waiting list & FIFO promotion [2m(6)[22m
+[31m     [31m×[31m TEST-802 / AC-802: event with capacity < 5 has 0 waitlist and rejects with 409 WAITLIST_FULL[39m[32m 77[2mms[22m[39m
+[31m     [31m×[31m TEST-803 / AC-803, AC-804: capacity 5 allows 1 WAITLISTED and rejects 2nd with 409 WAITLIST_FULL[39m[32m 42[2mms[22m[39m
+[31m     [31m×[31m TEST-804 / AC-805: rejects waitlist when event still has open places (409 EVENT_NOT_FULL)[39m[32m 16[2mms[22m[39m
+[31m     [31m×[31m TEST-805 / AC-806: cancelling a CONFIRMED registration promotes earliest WAITLISTED (FIFO)[39m[32m 94[2mms[22m[39m
+[31m     [31m×[31m TEST-806 / AC-807: 20 simultaneous waitlist requests on capacity 10 -> exactly 2 WAITLISTED, 18 WAITLIST_FULL[39m[33m 2207[2mms[22m[39m
+[31m     [31m×[31m TEST-807 / AC-808: draft 404, past 409, closed 409, duplicate 409, organizer 403, anonymous 401[39m[32m 54[2mms[22m[39m
+ [31m❯[39m tests/unit/waitlist-unit.test.ts [2m([22m[2m2 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 15[2mms[22m[39m
+   [31m❯[39m TEST-801 / AC-801: waitlist capacity & rule precedence (F-08, BR-08) [2m(2)[22m
+[31m     [31m×[31m computes floor(20% of capacity) and returns 0 when capacity < 5[39m[32m 11[2mms[22m[39m
+[31m     [31m×[31m enforces waitlist rules and precedence[39m[32m 1[2mms[22m[39m
+node.exe : 
+Au caractère Ligne:1 : 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 8 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/integration/waitlist.test.ts[2m > [22mTEST-802..807 / F-08: Waiting list & FIFO 
+promotion[2m > [22mTEST-802 / AC-802: event with capacity < 5 has 0 waitlist and rejects with 409 WAITLIST_FULL
+[31m[1mAssertionError[22m: expected 404 to be 409 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 409[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/waitlist.test.ts:[2m88:24[22m[39m
+    [90m 86|[39m
+    [90m 87|[39m     const res = await request(app).post(`/api/events/${ev.id}/waitlist…
+    [90m 88|[39m     [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m409[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m 89|[39m     [34mexpect[39m(res[33m.[39mbody[33m.[39merror[33m.[39mcode)[33m.[39m[34mtoBe[39m([3
+2m"WAITLIST_FULL"[39m)[33m;[39m
+    [90m 90|[39m     expect(await prisma.registration.count({ where: { eventId: ev.id, …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/waitlist.test.ts[2m > [22mTEST-802..807 / F-08: Waiting list & FIFO 
+promotion[2m > [22mTEST-803 / AC-803, AC-804: capacity 5 allows 1 WAITLISTED and rejects 2nd with 409 WAITLIST_FULL
+[31m[1mAssertionError[22m: expected 404 to be 201 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 201[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/waitlist.test.ts:[2m101:24[22m[39m
+    [90m 99|[39m
+    [90m100|[39m     const wl1 = await request(app).post(`/api/events/${ev.id}/waitlist…
+    [90m101|[39m     [34mexpect[39m(wl1[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m201[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m102|[39m     
+[34mexpect[39m(wl1[33m.[39mbody[33m.[39mstatus)[33m.[39m[34mtoBe[39m([32m"WAITLISTED"[39m)[33m;[39m
+    [90m103|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/waitlist.test.ts[2m > [22mTEST-802..807 / F-08: Waiting list & FIFO 
+promotion[2m > [22mTEST-804 / AC-805: rejects waitlist when event still has open places (409 EVENT_NOT_FULL)
+[31m[1mAssertionError[22m: expected 404 to be 409 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 409[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/waitlist.test.ts:[2m118:24[22m[39m
+    [90m116|[39m     [35mconst[39m ev [33m=[39m [35mawait[39m [34minsertEvent[39m({ capacity[33m:[39m 
+[34m5[39m })[33m;[39m
+    [90m117|[39m     const res = await request(app).post(`/api/events/${ev.id}/waitlist…
+    [90m118|[39m     [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m409[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m119|[39m     [34mexpect[39m(res[33m.[39mbody[33m.[39merror[33m.[39mcode)[33m.[39m[34mtoBe[39m([3
+2m"EVENT_NOT_FULL"[39m)[33m;[39m
+    [90m120|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/waitlist.test.ts[2m > [22mTEST-802..807 / F-08: Waiting list & FIFO 
+promotion[2m > [22mTEST-805 / AC-806: cancelling a CONFIRMED registration promotes earliest WAITLISTED (FIFO)
+[31m[1mAssertionError[22m: expected 404 to be 201 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 201[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/waitlist.test.ts:[2m133:25[22m[39m
+    [90m131|[39m
+    [90m132|[39m     const p2Wl = await request(app).post(`/api/events/${ev.id}/waitlis…
+    [90m133|[39m     [34mexpect[39m(p2Wl[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m201[39m)[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m134|[39m     const p3Wl = await request(app).post(`/api/events/${ev.id}/waitlis…
+    [90m135|[39m     [34mexpect[39m(p3Wl[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m201[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/waitlist.test.ts[2m > [22mTEST-802..807 / F-08: Waiting list & FIFO 
+promotion[2m > [22mTEST-806 / AC-807: 20 simultaneous waitlist requests on capacity 10 -> exactly 2 WAITLISTED, 18 
+WAITLIST_FULL
+[31m[1mAssertionError[22m: expected [] to have a length of 2 but got +0[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m tests/integration/waitlist.test.ts:[2m166:53[22m[39m
+    [90m164|[39m     )[33m;[39m
+    [90m165|[39m
+    [90m166|[39m     [34mexpect[39m(results[33m.[39m[34mfilter[39m((r) [33m=>[39m r[33m.[39mstatus 
+[33m===[39m [34m201[39m))[33m.[39m[34mtoHaveLength[39m([34m2[39m)[33m;[39m
+    [90m   |[39m                                                     [31m^[39m
+    [90m167|[39m     [35mconst[39m full [33m=[39m results[33m.[39m[34mfilter[39m((r) [33m=>[39m 
+r[33m.[39mstatus [33m===[39m [34m409[39m)[33m;[39m
+    [90m168|[39m     [34mexpect[39m(full)[33m.[39m[34mtoHaveLength[39m([34m18[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/waitlist.test.ts[2m > [22mTEST-802..807 / F-08: Waiting list & FIFO 
+promotion[2m > [22mTEST-807 / AC-808: draft 404, past 409, closed 409, duplicate 409, organizer 403, anonymous 401
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'code')[39m
+[36m [2m❯[22m tests/integration/waitlist.test.ts:[2m184:114[22m[39m
+    [90m182|[39m
+    [90m183|[39m     expect((await request(app).post(`/api/events/${draft.id}/waitlist`…
+    [90m184|[39m     expect((await request(app).post(`/api/events/${pastEv.id}/waitlist…
+    [90m   |[39m                                                                                                     
+             [31m^[39m
+    [90m185|[39m     expect((await request(app).post(`/api/events/${closedEv.id}/waitli…
+    [90m186|[39m     expect((await request(app).post(`/api/events/${openFull.id}/waitli…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/waitlist-unit.test.ts[2m > [22mTEST-801 / AC-801: waitlist capacity & rule 
+precedence (F-08, BR-08)[2m > [22mcomputes floor(20% of capacity) and returns 0 when capacity < 5
+[31m[1mTypeError[22m: computeWaitlistCapacity is not a function[39m
+[36m [2m❯[22m tests/unit/waitlist-unit.test.ts:[2m10:12[22m[39m
+    [90m  8|[39m describe("TEST-801 / AC-801: waitlist capacity & rule precedence (F-08…
+    [90m  9|[39m   it("computes floor(20% of capacity) and returns 0 when capacity < 5"…
+    [90m 10|[39m     
+[34mexpect[39m([34mcomputeWaitlistCapacity[39m([34m0[39m))[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m   |[39m            [31m^[39m
+    [90m 11|[39m     
+[34mexpect[39m([34mcomputeWaitlistCapacity[39m([34m1[39m))[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+    [90m 12|[39m     
+[34mexpect[39m([34mcomputeWaitlistCapacity[39m([34m4[39m))[33m.[39m[34mtoBe[39m([34m0[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/waitlist-unit.test.ts[2m > [22mTEST-801 / AC-801: waitlist capacity & rule 
+precedence (F-08, BR-08)[2m > [22menforces waitlist rules and precedence
+[31m[1mTypeError[22m: decideWaitlist is not a function[39m
+[36m [2m❯[22m tests/unit/waitlist-unit.test.ts:[2m31:12[22m[39m
+    [90m 29|[39m     }[33m;[39m
+    [90m 30|[39m
+    [90m 31|[39m     
+[34mexpect[39m([34mdecideWaitlist[39m(base))[33m.[39m[34mtoBe[39m([32m"OK"[39m)[33m;[39m
+    [90m   |[39m            [31m^[39m
+    [90m 32|[39m     expect(decideWaitlist({ ...base, waitlistedCount: 2 })).toBe("WAIT…
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[90m (8)[39m
+[2m   Start at [22m 15:39:54
+[2m   Duration [22m 4.47s[2m (tests 77%, import 17%, transform 5%, setup 1%)[22m
+
+    [90m 33|[39m     expect(decideWaitlist({ ...base, capacity: 4, confirmedCount: 4 })…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯[22m[39m
+
