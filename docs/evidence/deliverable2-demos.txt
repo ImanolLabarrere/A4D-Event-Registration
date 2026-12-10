@@ -1,0 +1,29 @@
+=== DEMO 1: Sprint 1 Continuity Journey (F-01..F-06) ===
+1. POST /api/events (ORG-1) -> 201 status=DRAFT
+2. POST /api/events/a1fd051c-389c-47c9-b920-4e601e4208c3/publish (ORG-1) -> 200 status=PUBLISHED
+3. GET /api/events/a1fd051c-389c-47c9-b920-4e601e4208c3 (PART-1) -> 200 remainingPlaces=2
+4. POST /api/events/a1fd051c-389c-47c9-b920-4e601e4208c3/registrations (PART-1) -> 201 status=CONFIRMED
+5. GET /api/registrations/08544ca6-7e33-402e-8a15-924f6d6b40cc (PART-1) -> 200 eventTitle="D2-1796932852119 Sprint1 Continuity"
+6. GET /api/events/a1fd051c-389c-47c9-b920-4e601e4208c3/registrations (ORG-1) -> 200 confirmedCount=1 email=participant1@example.test
+
+=== DEMO 2: Sprint 2 Cancel & 20% Waitlist FIFO Promotion (F-07 + F-08) ===
+1. P1/P2 register (4th & 5th spots) -> 201/201; P3 normal reg when full -> 409 EVENT_FULL
+2. POST /api/events/c30acdf3-e6b4-4711-aff5-1587d52f7383/waitlist (P3) -> 201 status=WAITLISTED
+3. GET /api/events/c30acdf3-e6b4-4711-aff5-1587d52f7383 -> confirmedCount=5 waitlistedCount=1 waitlistCapacity=1 remainingWaitlistPlaces=0
+4. POST /api/registrations/5ddc5345-f81d-42c0-aaa5-5ce96236af70/cancel (P1) -> 200 status=CANCELLED promotedRegistrationId=193aa6bf-1540-4b9b-88d9-6cb5f6a03a3d
+5. GET /api/registrations/193aa6bf-1540-4b9b-88d9-6cb5f6a03a3d (P3 after FIFO promotion) -> 200 status=CONFIRMED
+6. BR-03 P1 re-registers after cancel -> 409 ALREADY_REGISTERED
+
+=== DEMO 3: Sprint 2 Edit (Q-01), Deadline (F-10) & Backend Protection ===
+1. Q-01 PATCH capacity=4 (< confirmed 5) (ORG-1) -> 409 CAPACITY_BELOW_CONFIRMED
+2. Role protection PATCH /api/events/:id (PART-1) -> 403 FORBIDDEN
+3. Ownership protection PATCH /api/events/:id (ORG-2) -> 404 NOT_FOUND
+4. PATCH registrationDeadline in past (ORG-1) -> 200 registrationDeadline=2026-12-10T19:00:53.302Z
+5. POST /registrations after deadline (PART-2) -> 409 REGISTRATION_CLOSED
+
+=== DEMO 4: Sprint 3 Participant Check-in (F-11) ===
+1. POST .../check-in on promoted CONFIRMED P3 (ORG-1) -> 200 checkedInAt=2026-12-10T20:00:53.353Z participant=participant3@example.test
+2. Duplicate check-in (ORG-1) -> 409 ALREADY_CHECKED_IN
+3. Check-in CANCELLED P1 (ORG-1) -> 409 NOT_CONFIRMED
+4. Role protection check-in (PART-2) -> 403 FORBIDDEN
+5. Ownership protection check-in (ORG-2) -> 404 NOT_FOUND
