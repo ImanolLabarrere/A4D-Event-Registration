@@ -1,0 +1,11 @@
+
+ RUN  v5.1.0 /home/xavier/repoGIT/A4D-Event-Registration
+
+ ✓ tests/integration/checkin.test.ts (6 tests) 1155ms
+ ✓ tests/unit/checkin-unit.test.ts (4 tests) 6ms
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  19:43:31
+   Duration  2.01s (tests 70%, import 18%, transform 9%, setup 2%, worker 1%)
+

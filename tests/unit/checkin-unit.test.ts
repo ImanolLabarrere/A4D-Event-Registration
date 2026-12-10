@@ -1,13 +1,5 @@
 import { describe, it, expect } from "vitest";
-import * as rules from "../../src/server/registrations/rules";
-
-const canCheckIn = (rules as unknown as {
-  canCheckIn: (input: {
-    eventStatus: string;
-    regStatus: string;
-    checkedInAt: Date | null;
-  }) => string;
-}).canCheckIn;
+import { canCheckIn } from "../../src/server/registrations/rules";
 
 describe("TEST-1101 / AC-1101..1104: canCheckIn unit rules (F-11)", () => {
   it("returns OK for CONFIRMED registration on a PUBLISHED event not yet checked in", () => {
