@@ -1,0 +1,9 @@
+=== Live Cloud Run Public & NFR-01 Checks (https://s1ef60410-4d7hbszvwq-as.a.run.app) ===
+Timestamp: 2026-12-10T20:00:51.512Z
+PASS [200] GET /api/health -> {"status":"ok"}
+PASS [200] GET /api/ready -> {"status":"ready","db":"connected"}
+PASS [200] GET / -> <HTML 200 A4D Landing Page>
+PASS [200] GET /api/categories -> [{"id":1,"name":"Conferences"},{"id":2,"name":"Workshops"},{"id":3,"name":"Hackathons"}]
+PASS [401] GET /api/events -> {"error":{"code":"UNAUTHENTICATED","message":"Authentication required."}}
+PASS [401] POST /api/events/00000000-0000-0000-0000-000000000001/waitlist -> {"error":{"code":"UNAUTHENTICATED","message":"Authentication required."}}
+PASS [401] POST /api/events/00000000-0000-0000-0000-000000000001/registrations/00000000-0000-0000-0000-000000000002/check-in -> {"error":{"code":"UNAUTHENTICATED","message":"Authentication required."}}
