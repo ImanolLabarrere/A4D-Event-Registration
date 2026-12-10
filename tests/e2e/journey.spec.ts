@@ -178,5 +178,86 @@ test.describe("E2E User Journeys (Deliverable 1 / Sprint 1)", () => {
     const regErr = await forbiddenMyRegs.json();
     expect(regErr.error.code).toBe("FORBIDDEN");
   });
+
+  test("E2E-04: Sprint 2 & Sprint 3 integrated workflow (F-09 edit, F-10 deadline, F-07 cancel, F-11 check-in)", async ({
+    request,
+  }) => {
+    // Organizer 1 creates and publishes an event with capacity 2
+    await request.post("/api/auth/login", {
+      data: { email: "organizer1@example.test", password: SEED_PASSWORD },
+    });
+
+    const startsAt = new Date(Date.now() + 20 * 86400000).toISOString();
+    const futureDeadline = new Date(Date.now() + 10 * 86400000).toISOString();
+    const createRes = await request.post("/api/events", {
+      data: {
+        title: "E2E Sprint 2-3 Workshop",
+        startsAt,
+        capacity: 2,
+        registrationDeadline: futureDeadline,
+      },
+    });
+    expect(createRes.status()).toBe(201);
+    const ev = await createRes.json();
+
+    expect((await request.post(`/api/events/${ev.id}/publish`)).status()).toBe(200);
+
+    // Edit title via F-09
+    const patchRes = await request.patch(`/api/events/${ev.id}`, {
+      data: { title: "E2E Sprint 2-3 Workshop Updated" },
+    });
+    expect(patchRes.status()).toBe(200);
+    expect((await patchRes.json()).title).toBe("E2E Sprint 2-3 Workshop Updated");
+    await request.post("/api/auth/logout");
+
+    // Participant 1 and Participant 2 register (F-04)
+    await request.post("/api/auth/login", {
+      data: { email: "participant1@example.test", password: SEED_PASSWORD },
+    });
+    const r1 = await (await request.post(`/api/events/${ev.id}/registrations`)).json();
+    await request.post("/api/auth/logout");
+
+    await request.post("/api/auth/login", {
+      data: { email: "participant2@example.test", password: SEED_PASSWORD },
+    });
+    const r2 = await (await request.post(`/api/events/${ev.id}/registrations`)).json();
+    await request.post("/api/auth/logout");
+
+    // Participant 1 cancels (F-07), releasing a spot, and cannot re-register (BR-03)
+    await request.post("/api/auth/login", {
+      data: { email: "participant1@example.test", password: SEED_PASSWORD },
+    });
+    const cancelRes = await request.post(`/api/registrations/${r1.id}/cancel`);
+    expect(cancelRes.status()).toBe(200);
+    expect((await cancelRes.json()).status).toBe("CANCELLED");
+    expect((await request.post(`/api/events/${ev.id}/registrations`)).status()).toBe(409);
+    await request.post("/api/auth/logout");
+
+    // Organizer checks in Participant 2 (F-11) and rejects duplicate check-in
+    await request.post("/api/auth/login", {
+      data: { email: "organizer1@example.test", password: SEED_PASSWORD },
+    });
+    const ci1 = await request.post(`/api/events/${ev.id}/registrations/${r2.id}/check-in`);
+    expect(ci1.status()).toBe(200);
+    const ciBody = await ci1.json();
+    expect(ciBody.status).toBe("CONFIRMED");
+    expect(ciBody.checkedInAt).toBeTruthy();
+
+    const ciDup = await request.post(`/api/events/${ev.id}/registrations/${r2.id}/check-in`);
+    expect(ciDup.status()).toBe(409);
+    expect((await ciDup.json()).error.code).toBe("ALREADY_CHECKED_IN");
+
+    // Organizer closes deadline (F-10), Participant 3 is rejected with 409 REGISTRATION_CLOSED
+    const pastDeadline = new Date(Date.now() - 3600000).toISOString();
+    expect((await request.patch(`/api/events/${ev.id}`, { data: { registrationDeadline: pastDeadline } })).status()).toBe(200);
+    await request.post("/api/auth/logout");
+
+    await request.post("/api/auth/login", {
+      data: { email: "participant3@example.test", password: SEED_PASSWORD },
+    });
+    const closedReg = await request.post(`/api/events/${ev.id}/registrations`);
+    expect(closedReg.status()).toBe(409);
+    expect((await closedReg.json()).error.code).toBe("REGISTRATION_CLOSED");
+  });
 });
 
