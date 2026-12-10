@@ -17,6 +17,7 @@ function formatEvent(event: {
   startsAt: Date;
   capacity: number;
   status: string;
+  registrationDeadline: Date | null;
   registrations: { status: string }[];
 }) {
   const confirmedCount = event.registrations.filter((r) => r.status === "CONFIRMED").length;
@@ -26,6 +27,7 @@ function formatEvent(event: {
     startsAt: event.startsAt,
     capacity: event.capacity,
     status: event.status,
+    registrationDeadline: event.registrationDeadline,
     confirmedCount,
     remainingPlaces: computeRemainingPlaces(event.capacity, confirmedCount),
   };

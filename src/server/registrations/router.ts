@@ -34,6 +34,7 @@ registrationsRouter.post("/:id/registrations", requireRole("PARTICIPANT"), async
           startsAt: ev.startsAt,
           now: new Date(),
           alreadyRegistered: existing !== null,
+          registrationDeadline: ev.registrationDeadline,
         });
         if (decision !== "OK") return { kind: decision };
 
@@ -53,6 +54,7 @@ registrationsRouter.post("/:id/registrations", requireRole("PARTICIPANT"), async
     }
     if (outcome.kind === "NOT_FOUND") return fail(res, 404, "NOT_FOUND", "Event not found");
     if (outcome.kind === "PAST") return fail(res, 409, "EVENT_IN_PAST", "The event has already started");
+    if (outcome.kind === "CLOSED") return fail(res, 409, "REGISTRATION_CLOSED", "Registration deadline has passed");
     if (outcome.kind === "DUPLICATE") return fail(res, 409, "ALREADY_REGISTERED", "You are already registered for this event");
     return fail(res, 409, "EVENT_FULL", "The event is full");
   } catch (e) {
