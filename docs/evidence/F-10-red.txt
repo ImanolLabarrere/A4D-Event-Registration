@@ -1,0 +1,270 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.0 [39m[90mC:/Users/imano/A4D-Event-Registration[39m
+
+ [31m❯[39m tests/integration/events-edit-deadline.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m7 failed[39m[2m)[22m[33m 736[2mms[22m[39m
+   [31m❯[39m TEST-902..906 / F-09: Edit event [2m(5)[22m
+[31m     [31m×[31m TEST-902 / AC-901: owner edits title, startsAt and capacity[39m[32m 35[2mms[22m[39m
+[31m     [31m×[31m TEST-903 / AC-902, AC-903 (Q-01): accepts capacity == confirmedCount, rejects capacity < confirmedCount[39m[32m 27[2mms[22m[39m
+[31m     [31m×[31m TEST-904 / AC-904: rejects moving PUBLISHED event into past; allows on DRAFT[39m[32m 21[2mms[22m[39m
+     [32m✓[39m TEST-905 / AC-906: other organizer or unknown/malformed id returns 404[32m 52[2mms[22m[39m
+[31m     [31m×[31m TEST-906 / AC-907, AC-908: participant 403, anonymous 401, ignores server-owned status/organizerId[39m[32m 19[2mms[22m[39m
+   [31m❯[39m TEST-1002..1006 / F-10: Registration deadline [2m(3)[22m
+[31m     [31m×[31m TEST-1002 / AC-1001, AC-1002: creates event with valid deadline, rejects deadline > startsAt[39m[32m 18[2mms[22m[39m
+[31m     [31m×[31m TEST-1003 & TEST-1004 / AC-1003, AC-1004: allows before deadline, rejects 409 REGISTRATION_CLOSED after[39m[32m 80[2mms[22m[39m
+[31m     [31m×[31m TEST-1005 & TEST-1006 / AC-1005, AC-1007: organizer clears deadline then registration succeeds[39m[32m 35[2mms[22m[39m
+ [31m❯[39m tests/unit/event-edit-deadline-unit.test.ts [2m([22m[2m6 tests[22m[2m | [22m[31m5 failed[39m[2m)[22m[32m 17[2mms[22m[39m
+   [31m❯[39m TEST-901 / AC-905: updateEventSchema & edit rules (F-09) [2m(3)[22m
+[31m     [31m×[31m rejects empty body and invalid capacity[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m accepts partial valid updates and nullable registrationDeadline[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m enforces Q-01: cannot reduce capacity strictly below confirmedCount[39m[32m 1[2mms[22m[39m
+   [31m❯[39m TEST-1001 / AC-1002, 1003, 1004: deadline validation & decision (F-10) [2m(3)[22m
+     [32m✓[39m rejects createEventSchema when registrationDeadline > startsAt[32m 4[2mms[22m[39m
+[31m     [31m×[31m validates deadline <= startsAt via isDeadlineValid helper[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m returns CLOSED when now > registrationDeadline while startsAt is still in future[39m[32m 5[2mms[22m[39m
+node.exe : 
+Au caractère Ligne:1 : 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 12 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/integration/events-edit-deadline.test.ts[2m > [22mTEST-902..906 / F-09: Edit 
+event[2m > [22mTEST-902 / AC-901: owner edits title, startsAt and capacity
+[31m[1mAssertionError[22m: expected 404 to be 200 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/events-edit-deadline.test.ts:[2m63:24[22m[39m
+    [90m 61|[39m       [33m.[39m[34msend[39m({ title[33m:[39m newTitle[33m,[39m startsAt[33m:[39m 
+newStartsAt[33m,[39m capacity[33m:[39m [34m25[39m })[33m;[39m
+    [90m 62|[39m
+    [90m 63|[39m     [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m200[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m 64|[39m     
+[34mexpect[39m(res[33m.[39mbody[33m.[39mtitle)[33m.[39m[34mtoBe[39m(newTitle)[33m;[39m
+    [90m 65|[39m     
+[34mexpect[39m(res[33m.[39mbody[33m.[39mcapacity)[33m.[39m[34mtoBe[39m([34m25[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/events-edit-deadline.test.ts[2m > [22mTEST-902..906 / F-09: Edit 
+event[2m > [22mTEST-903 / AC-902, AC-903 (Q-01): accepts capacity == confirmedCount, rejects capacity < 
+confirmedCount
+[31m[1mAssertionError[22m: expected 404 to be 200 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/events-edit-deadline.test.ts:[2m95:26[22m[39m
+    [90m 93|[39m       [33m.[39m[35mset[39m([32m"Cookie"[39m[33m,[39m org1[33m.[39mcookie)
+    [90m 94|[39m       [33m.[39m[34msend[39m({ capacity[33m:[39m [34m3[39m })[33m;[39m
+    [90m 95|[39m     [34mexpect[39m(okRes[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m200[39m)[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m 96|[39m     
+[34mexpect[39m(okRes[33m.[39mbody[33m.[39mcapacity)[33m.[39m[34mtoBe[39m([34m3[39m)[33m;[39m
+    [90m 97|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/events-edit-deadline.test.ts[2m > [22mTEST-902..906 / F-09: Edit 
+event[2m > [22mTEST-904 / AC-904: rejects moving PUBLISHED event into past; allows on DRAFT
+[31m[1mAssertionError[22m: expected 404 to be 409 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 409[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/events-edit-deadline.test.ts:[2m130:27[22m[39m
+    [90m128|[39m     [35mconst[39m pastDate [33m=[39m [35mnew[39m 
+[33mDate[39m([33mDate[39m[33m.[39m[34mnow[39m() [33m-[39m [34m2[39m [33m*[39m 
+[33mDAY[39m)[33m.[39m[34mtoISOString[39m()[33m;[39m
+    [90m129|[39m     const resPub = await request(app).patch(`/api/events/${pub.id}`).s…
+    [90m130|[39m     [34mexpect[39m(resPub[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m409[39m)[33m;[39m
+    [90m   |[39m                           [31m^[39m
+    [90m131|[39m     [34mexpect[39m(resPub[33m.[39mbody[33m.[39merror[33m.[39mcode)[33m.[39m[34mtoBe[39m(
+[32m"EVENT_IN_PAST"[39m)[33m;[39m
+    [90m132|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/events-edit-deadline.test.ts[2m > [22mTEST-902..906 / F-09: Edit 
+event[2m > [22mTEST-906 / AC-907, AC-908: participant 403, anonymous 401, ignores server-owned status/organizerId
+[31m[1mAssertionError[22m: expected 404 to be 403 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 403[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/events-edit-deadline.test.ts:[2m170:120[22m[39m
+    [90m168|[39m     createdEventIds[33m.[39m[34mpush[39m(ev[33m.[39mid)[33m;[39m
+    [90m169|[39m
+    [90m170|[39m     expect((await request(app).patch(`/api/events/${ev.id}`).set("Cook…
+    [90m   |[39m                                                                                                     
+                   [31m^[39m
+    [90m171|[39m     expect((await request(app).patch(`/api/events/${ev.id}`).send({ ti…
+    [90m172|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/events-edit-deadline.test.ts[2m > [22mTEST-1002..1006 / F-10: 
+Registration deadline[2m > [22mTEST-1002 / AC-1001, AC-1002: creates event with valid deadline, rejects deadline > 
+startsAt
+[31m[1mAssertionError[22m: expected undefined to be truthy[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m tests/integration/events-edit-deadline.test.ts:[2m195:42[22m[39m
+    [90m193|[39m     [34mexpect[39m(ok[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m201[39m)[33m;[39m
+    [90m194|[39m     createdEventIds[33m.[39m[34mpush[39m(ok[33m.[39mbody[33m.[39mid)[33m;[39m
+    [90m195|[39m     
+[34mexpect[39m(ok[33m.[39mbody[33m.[39mregistrationDeadline)[33m.[39m[34mtoBeTruthy[39m()[33m;[39m
+    [90m   |[39m                                          [31m^[39m
+    [90m196|[39m
+    [90m197|[39m     [35mconst[39m bad [33m=[39m [35mawait[39m [34mrequest[39m(app)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/events-edit-deadline.test.ts[2m > [22mTEST-1002..1006 / F-10: 
+Registration deadline[2m > [22mTEST-1003 & TEST-1004 / AC-1003, AC-1004: allows before deadline, rejects 409 
+REGISTRATION_CLOSED after
+[31m[1mAssertionError[22m: expected 201 to be 409 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 409[39m
+[31m+ 201[39m
+
+[36m [2m❯[22m tests/integration/events-edit-deadline.test.ts:[2m232:30[22m[39m
+    [90m230|[39m
+    [90m231|[39m     const closedReg = await request(app).post(`/api/events/${closedEv.…
+    [90m232|[39m     [34mexpect[39m(closedReg[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m409[39m)[33m;[39m
+    [90m   |[39m                              [31m^[39m
+    [90m233|[39m     [34mexpect[39m(closedReg[33m.[39mbody[33m.[39merror[33m.[39mcode)[33m.[39m[34mtoBe[3
+9m([32m"REGISTRATION_CLOSED"[39m)[33m;[39m
+    [90m234|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/events-edit-deadline.test.ts[2m > [22mTEST-1002..1006 / F-10: 
+Registration deadline[2m > [22mTEST-1005 & TEST-1006 / AC-1005, AC-1007: organizer clears deadline then registration 
+succeeds
+[31m[1mAssertionError[22m: expected 201 to be 409 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 409[39m
+[31m+ 201[39m
+
+[36m [2m❯[22m tests/integration/events-edit-deadline.test.ts:[2m249:112[22m[39m
+    [90m247|[39m     createdEventIds[33m.[39m[34mpush[39m(ev[33m.[39mid)[33m;[39m
+    [90m248|[39m
+    [90m249|[39m     expect((await request(app).post(`/api/events/${ev.id}/registration…
+    [90m   |[39m                                                                                                     
+           [31m^[39m
+    [90m250|[39m
+    [90m251|[39m     const orgRegs = await request(app).get(`/api/events/${ev.id}/regis…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/event-edit-deadline-unit.test.ts[2m > [22mTEST-901 / AC-905: updateEventSchema 
+& edit rules (F-09)[2m > [22mrejects empty body and invalid capacity
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'safeParse')[39m
+[36m [2m❯[22m tests/unit/event-edit-deadline-unit.test.ts:[2m16:30[22m[39m
+    [90m 14|[39m describe("TEST-901 / AC-905: updateEventSchema & edit rules (F-09)", (…
+    [90m 15|[39m   [34mit[39m([32m"rejects empty body and invalid capacity"[39m[33m,[39m () [33m=>[39m {
+    [90m 16|[39m     [34mexpect[39m(updateEventSchema[33m.[39m[34msafeParse[39m({})[33m.[39msuccess)[33m.[3
+9m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m   |[39m                              [31m^[39m
+    [90m 17|[39m     expect(updateEventSchema.safeParse({ capacity: 0 }).success).toBe(…
+    [90m 18|[39m     expect(updateEventSchema.safeParse({ capacity: -2 }).success).toBe…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/event-edit-deadline-unit.test.ts[2m > [22mTEST-901 / AC-905: updateEventSchema 
+& edit rules (F-09)[2m > [22maccepts partial valid updates and nullable registrationDeadline
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'safeParse')[39m
+[36m [2m❯[22m tests/unit/event-edit-deadline-unit.test.ts:[2m23:30[22m[39m
+    [90m 21|[39m
+    [90m 22|[39m   it("accepts partial valid updates and nullable registrationDeadline"…
+    [90m 23|[39m     expect(updateEventSchema.safeParse({ title: "Updated Title" }).suc…
+    [90m   |[39m                              [31m^[39m
+    [90m 24|[39m     expect(updateEventSchema.safeParse({ capacity: 25 }).success).toBe…
+    [90m 25|[39m     expect(updateEventSchema.safeParse({ registrationDeadline: null })…
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/event-edit-deadline-unit.test.ts[2m > [22mTEST-901 / AC-905: updateEventSchema 
+& edit rules (F-09)[2m > [22menforces Q-01: cannot reduce capacity strictly below confirmedCount
+[31m[1mTypeError[22m: canReduceCapacity is not a function[39m
+[36m [2m❯[22m tests/unit/event-edit-deadline-unit.test.ts:[2m30:12[22m[39m
+    [90m 28|[39m
+    [90m 29|[39m   it("enforces Q-01: cannot reduce capacity strictly below confirmedCo…
+    [90m 30|[39m     [34mexpect[39m([34mcanReduceCapacity[39m([34m5[39m[33m,[39m 
+[34m5[39m))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m            [31m^[39m
+    [90m 31|[39m     [34mexpect[39m([34mcanReduceCapacity[39m([34m6[39m[33m,[39m 
+[34m5[39m))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m 32|[39m     [34mexpect[39m([34mcanReduceCapacity[39m([34m4[39m[33m,[39m 
+[34m5[39m))[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/event-edit-deadline-unit.test.ts[2m > [22mTEST-1001 / AC-1002, 1003, 1004: 
+deadline validation & decision (F-10)[2m > [22mvalidates deadline <= startsAt via isDeadlineValid helper
+[31m[1mTypeError[22m: isDeadlineValid is not a function[39m
+[36m [2m❯[22m tests/unit/event-edit-deadline-unit.test.ts:[2m49:12[22m[39m
+    [90m 47|[39m   it("validates deadline <= startsAt via isDeadlineValid helper", () =…
+    [90m 48|[39m     [35mconst[39m s [33m=[39m [35mnew[39m [33mDate[39m(future)[33m;[39m
+    [90m 49|[39m     [34mexpect[39m([34misDeadlineValid[39m(s[33m,[39m 
+[35mnull[39m))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m            [31m^[39m
+    [90m 50|[39m     [34mexpect[39m([34misDeadlineValid[39m(s[33m,[39m [35mnew[39m 
+[33mDate[39m(beforeStarts)))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m 51|[39m     [34mexpect[39m([34misDeadlineValid[39m(s[33m,[39m 
+s))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/event-edit-deadline-unit.test.ts[2m > [22mTEST-1001 / AC-1002, 1003, 1004: 
+deadline validation & decision (F-10)[2m > [22mreturns CLOSED when now > registrationDeadline while startsAt is 
+still in future
+[31m[1mAssertionError[22m: expected 'OK' to be 'CLOSED' // Object.is equality[39m
+
+Expected: [32m"CLOSED"[39m
+Received: [31m"OK"[39m
+
+[36m [2m❯[22m tests/unit/event-edit-deadline-unit.test.ts:[2m69:7[22m[39m
+    [90m 67|[39m         registrationDeadline[33m:[39m deadline[33m,[39m
+    [90m 68|[39m       })[33m,[39m
+    [90m 69|[39m     )[33m.[39m[34mtoBe[39m([32m"CLOSED"[39m)[33m;[39m
+    [90m   |[39m       [31m^[39m
+    [90m 70|[39m
+    [90m 71|[39m     [34mexpect[39m(
+
+[2m      Tests [22m [1m[31m12 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (14)[39m
+[2m   Start at [22m 15:26:51
+[2m   Duration [22m 2.51s[2m (import 48%, tests 39%, transform 11%, setup 2%, worker 1%)[22m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯[22m[39m
+
