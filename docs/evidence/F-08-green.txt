@@ -1,0 +1,13 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.0 [39m[90mC:/Users/imano/A4D-Event-Registration[39m
+
+ [32m✓[39m tests/integration/waitlist.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 3370[2mms[22m[39m
+   [32m✓[39m TEST-802..807 / F-08: Waiting list & FIFO promotion [2m(6)[22m
+     [33m[2m✓[22m[39m TEST-806 / AC-807: 20 simultaneous waitlist requests on capacity 10 -> exactly 2 WAITLISTED, 18 WAITLIST_FULL[33m 2197[2mms[22m[39m
+ [32m✓[39m tests/unit/waitlist-unit.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 15:43:24
+[2m   Duration [22m 4.70s[2m (tests 80%, import 14%, transform 5%, setup 1%)[22m
+
