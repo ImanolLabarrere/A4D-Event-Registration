@@ -125,11 +125,32 @@ myRegistrationsRouter.post("/:id/cancel", async (req, res, next) => {
         if (decision === "ALREADY_CANCELLED") return { kind: "ALREADY_CANCELLED" as const };
         if (decision === "PAST") return { kind: "PAST" as const };
 
+        const wasConfirmed = current.status === "CONFIRMED";
         const updated = await tx.registration.update({
           where: { id: regId },
           data: { status: "CANCELLED" },
         });
-        return { kind: "OK" as const, updated };
+
+        let promotedRegistrationId: string | null = null;
+        if (wasConfirmed) {
+          const remainingConfirmed = await tx.registration.count({
+            where: { eventId: current.eventId, status: "CONFIRMED" },
+          });
+          if (remainingConfirmed < current.event.capacity) {
+            const nextWaitlisted = await tx.registration.findFirst({
+              where: { eventId: current.eventId, status: "WAITLISTED" },
+              orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+            });
+            if (nextWaitlisted) {
+              await tx.registration.update({
+                where: { id: nextWaitlisted.id },
+                data: { status: "CONFIRMED" },
+              });
+              promotedRegistrationId = nextWaitlisted.id;
+            }
+          }
+        }
+        return { kind: "OK" as const, updated, promotedRegistrationId };
       },
       { maxWait: 10000, timeout: 10000 },
     );
@@ -147,7 +168,7 @@ myRegistrationsRouter.post("/:id/cancel", async (req, res, next) => {
       eventId: outcome.updated.eventId,
       status: outcome.updated.status,
       createdAt: outcome.updated.createdAt,
-      promotedRegistrationId: null,
+      promotedRegistrationId: outcome.promotedRegistrationId,
     });
   } catch (e) {
     return next(e);
