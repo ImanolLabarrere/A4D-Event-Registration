@@ -259,5 +259,87 @@ test.describe("E2E User Journeys (Deliverable 1 / Sprint 1)", () => {
     expect(closedReg.status()).toBe(409);
     expect((await closedReg.json()).error.code).toBe("REGISTRATION_CLOSED");
   });
+
+  test("E2E-05: Browser Web UI end-to-end journey across Sprint 1-3 (DEF-01)", async ({ page }) => {
+    const title = `UI Browser Workshop ${Date.now()}`;
+    const updatedTitle = `${title} Edited`;
+    const future = new Date(Date.now() + 15 * 86400000);
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const startsLocal = `${future.getFullYear()}-${pad(future.getMonth() + 1)}-${pad(future.getDate())}T${pad(future.getHours())}:${pad(future.getMinutes())}`;
+
+    // 1. Open web portal and sign in as Organizer
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "A4D Event Registration API" })).toBeVisible();
+    await page.getByTestId("login-email").fill("organizer1@example.test");
+    await page.getByTestId("login-password").fill(SEED_PASSWORD);
+    await page.getByTestId("login-submit").click();
+    await expect(page.getByTestId("organizer-view")).toBeVisible();
+
+    // 2. Create draft event, publish, and edit title
+    await page.getByTestId("create-title").fill(title);
+    await page.getByTestId("create-starts").fill(startsLocal);
+    await page.getByTestId("create-capacity").fill("5");
+    await page.getByTestId("create-submit").click();
+
+    const createdCard = page.locator('[data-testid^="org-event-"]', { hasText: title }).first();
+    await expect(createdCard).toBeVisible();
+    await createdCard.getByRole("button", { name: "Publish" }).click();
+    await expect(createdCard).toContainText("PUBLISHED");
+
+    await createdCard.getByRole("button", { name: "Edit" }).click();
+    await expect(page.getByTestId("edit-panel")).toBeVisible();
+    await page.getByTestId("edit-title").fill(updatedTitle);
+    await page.getByTestId("edit-submit").click();
+    const updatedCard = page.locator('[data-testid^="org-event-"]', { hasText: updatedTitle }).first();
+    await expect(updatedCard).toBeVisible();
+
+    // 3. Logout -> Participant 1 registers and cancels
+    await page.getByTestId("logout-btn").click();
+    await expect(page.getByTestId("login-view")).toBeVisible();
+    await page.getByTestId("login-email").fill("participant1@example.test");
+    await page.getByTestId("login-password").fill(SEED_PASSWORD);
+    await page.getByTestId("login-submit").click();
+    await expect(page.getByTestId("participant-view")).toBeVisible();
+
+    await page.getByTestId("search-input").fill(updatedTitle);
+    await page.getByTestId("search-submit").click();
+    const pEventCard = page.locator('[data-testid^="event-card-"]', { hasText: updatedTitle }).first();
+    await expect(pEventCard).toBeVisible();
+    await pEventCard.getByRole("button", { name: "Register" }).click();
+
+    const p1Row = page.locator('[data-testid^="my-reg-"]', { hasText: updatedTitle }).first();
+    await expect(p1Row).toContainText("CONFIRMED");
+    await p1Row.getByRole("button", { name: "Cancel" }).click();
+    await expect(p1Row).toContainText("CANCELLED");
+
+    // 4. Logout -> Participant 2 registers
+    await page.getByTestId("logout-btn").click();
+    await page.getByTestId("login-email").fill("participant2@example.test");
+    await page.getByTestId("login-password").fill(SEED_PASSWORD);
+    await page.getByTestId("login-submit").click();
+    await page.getByTestId("search-input").fill(updatedTitle);
+    await page.getByTestId("search-submit").click();
+    const p2Card = page.locator('[data-testid^="event-card-"]', { hasText: updatedTitle }).first();
+    await p2Card.getByRole("button", { name: "Register" }).click();
+    await expect(page.locator('[data-testid^="my-reg-"]', { hasText: updatedTitle }).first()).toContainText("CONFIRMED");
+
+    // 5. Logout -> Organizer opens Registrations & Report, checks in Participant 2, verifies F-12 KPIs
+    await page.getByTestId("logout-btn").click();
+    await page.getByTestId("login-email").fill("organizer1@example.test");
+    await page.getByTestId("login-password").fill(SEED_PASSWORD);
+    await page.getByTestId("login-submit").click();
+    const orgCardFinal = page.locator('[data-testid^="org-event-"]', { hasText: updatedTitle }).first();
+    await orgCardFinal.getByRole("button", { name: /Registrations & Report/i }).click();
+
+    await expect(page.getByTestId("manage-panel")).toBeVisible();
+    const p2Row = page.locator('[data-testid^="org-reg-"]', { hasText: "participant2@example.test" }).first();
+    await p2Row.getByRole("button", { name: "Check In" }).click();
+    await expect(p2Row).toContainText("Checked in");
+
+    await expect(page.getByTestId("kpi-confirmed")).toHaveText("1");
+    await expect(page.getByTestId("kpi-checked-in")).toHaveText("1");
+    await expect(page.getByTestId("kpi-cancelled")).toHaveText("1");
+    await expect(page.getByTestId("kpi-rate")).toHaveText("100%");
+  });
 });
 
