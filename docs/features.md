@@ -1,4 +1,4 @@
-# Feature Inventory (v2.0)
+# Feature Inventory (v3.0)
 
 Every functional requirement (FR), business rule (BR) and non-functional requirement (NFR) of the SRS is allocated to a feature or to a named system responsibility.
 
@@ -23,10 +23,10 @@ Every functional requirement (FR), business rule (BR) and non-functional require
 
 | ID | Responsibility | Requirements | Established and verified |
 |---|---|---|---|
-| R-01 | Backend authorization (session check, role check, ownership check) applied to every protected endpoint | NFR-01, BR-07, BR-09 | Established in F-01 (Sprint 1), re-verified in Sprint 2 & Sprint 3 |
-| R-02 | Database integrity: constraints and migrations | BR-01, BR-03, BR-04 | Sprint 1, additive migration in Sprint 2 |
-| R-03 | Reproducible setup: seed data, environment configuration, Docker, Cloud Run deploy, no secrets in Git | NFR-04, NFR-05 | Sprint 1, Lab 5, Sprint 2 |
-| R-04 | Safe error handling: uniform error format, no internal details leaked | NFR-07 | Sprint 1, Sprint 2, Sprint 3 regression |
+| R-01 | Backend authorization (session check, role check, ownership check) applied to all 15 protected endpoints | NFR-01, BR-07, BR-09 | Established in F-01 (Sprint 1), verified across Sprint 2 & Sprint 3 (`REG-S3-01`) |
+| R-02 | Database integrity: constraints and migrations | BR-01, BR-03, BR-04 | Sprint 1, additive migration in Sprint 2, verified Sprint 3 |
+| R-03 | Reproducible setup, interactive web UI (`GET /`), seed data, environment configuration, Docker, Cloud Run deploy, no secrets in Git | NFR-04, NFR-05 | Sprint 1, Lab 5, Sprint 2, Sprint 3 (`E2E-05`) |
+| R-04 | Safe error handling: uniform `D-08` error format, `503` pool timeout mapping (`DEF-02`), no internal details leaked | NFR-07 | Sprint 1, Sprint 2, Sprint 3 (`REG-S3-02`, `REG-S3-03`) |
 
 ## 3. Coverage check
 
@@ -61,3 +61,4 @@ Uncovered requirements: none.
 |---|---|---|---|
 | 1.0 | 2026-11-06 | A & B | Sprint 1 feature inventory |
 | 2.0 | 2026-12-10 | B | Updated dependencies, BR linkages, and Sprint 2/3 feature descriptions before Sprint 2 implementation |
+| 3.0 | 2026-12-11 | B | Final Sprint 3 inventory: verified all `F-01`..`F-12` and `R-01`..`R-04` including `DEF-01` UI and `DEF-02` error resilience |
