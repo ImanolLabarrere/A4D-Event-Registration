@@ -6,6 +6,7 @@ import { eventsRouter } from "./events/router";
 import { manageRouter } from "./events/manage";
 import { registrationsRouter } from "./registrations/router";
 import { myRegistrationsRouter } from "./registrations/my";
+import { mapUnhandledError } from "./errors";
 
 export const app = express();
 
@@ -79,14 +80,12 @@ app.use("/api/registrations", myRegistrationsRouter);
 // ---------------------------------------------------------------------------
 app.use(
   (
-    err: { status?: number; code?: string; message?: string } | Error,
+    err: unknown,
     _req: express.Request,
     res: express.Response,
     _next: express.NextFunction,
   ) => {
-    const status = (err as any).status ?? 500;
-    const code = (err as any).code ?? "INTERNAL_ERROR";
-    const message = (err as any).message ?? "An unexpected error occurred.";
-    res.status(status).json({ error: { code, message } });
+    const mapped = mapUnhandledError(err);
+    res.status(mapped.status).json({ error: { code: mapped.code, message: mapped.message } });
   },
 );
