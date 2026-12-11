@@ -1,0 +1,13 @@
+﻿
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.0 [39m[90mC:/Users/imano/A4D-Event-Registration[39m
+
+ [32m✓[39m tests/integration/regression-sprint3.test.ts[2m > [22mSprint 3 Hardening & Cross-Feature Regression (F-01..F-12, DEF-02, NFR-01, NFR-07)[2m > [22mREG-S3-01 / NFR-01: all 15 protected endpoints reject anonymous access with 401 UNAUTHENTICATED[32m 50[2mms[22m[39m
+ [32m✓[39m tests/integration/regression-sprint3.test.ts[2m > [22mSprint 3 Hardening & Cross-Feature Regression (F-01..F-12, DEF-02, NFR-01, NFR-07)[2m > [22mREG-S3-02 / DEF-02 / NFR-07: maps Prisma pool/connection errors (P2024/P1001) to 503 SERVICE_UNAVAILABLE and sanitizes internal errors[32m 236[2mms[22m[39m
+ [32m✓[39m tests/integration/regression-sprint3.test.ts[2m > [22mSprint 3 Hardening & Cross-Feature Regression (F-01..F-12, DEF-02, NFR-01, NFR-07)[2m > [22mREG-S3-03 / NFR-07: Sprint 3 endpoints emit uniform D-08 errors with zero leaks[32m 164[2mms[22m[39m
+ [32m✓[39m tests/integration/regression-sprint3.test.ts[2m > [22mSprint 3 Hardening & Cross-Feature Regression (F-01..F-12, DEF-02, NFR-01, NFR-07)[2m > [22mREG-S3-04: Full Sprint 1-3 end-to-end lifecycle (F-01..F-12)[33m 946[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 16:55:35
+[2m   Duration [22m 3.05s[2m (tests 68%, import 24%, transform 7%, setup 1%)[22m
+
