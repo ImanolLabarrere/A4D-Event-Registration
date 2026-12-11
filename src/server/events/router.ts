@@ -1,8 +1,9 @@
 import { Router } from "express";
+import { z } from "zod";
 import { db } from "../db/client";
 import { requireAuth, requireRole } from "../auth/middleware";
 import { computeRemainingPlaces } from "./browse";
-import { computeWaitlistCapacity } from "../registrations/rules";
+import { computeWaitlistCapacity, computeAttendanceSummary } from "../registrations/rules";
 
 export const eventsRouter = Router();
 
@@ -120,6 +121,64 @@ eventsRouter.get("/:id/registrations", requireRole("ORGANIZER"), async (req, res
       },
     })),
   });
+});
+
+// ---------------------------------------------------------------------------
+// GET /api/events/:id/attendance — organizer only, own event only (F-12 / BR-07)
+// MUST be declared before /:id to avoid being shadowed
+// ---------------------------------------------------------------------------
+eventsRouter.get("/:id/attendance", requireRole("ORGANIZER"), async (req, res, next) => {
+  try {
+    const idParse = z.string().uuid().safeParse(req.params.id);
+    if (!idParse.success) {
+      res.status(404).json({ error: { code: "NOT_FOUND", message: "Event not found." } });
+      return;
+    }
+
+    const event = await db.event.findUnique({
+      where: { id: idParse.data },
+      include: {
+        registrations: {
+          orderBy: { createdAt: "asc" },
+          include: {
+            user: {
+              select: { id: true, email: true },
+            },
+          },
+        },
+      },
+    });
+
+    if (!event || event.organizerId !== req.user!.id) {
+      res.status(404).json({ error: { code: "NOT_FOUND", message: "Event not found." } });
+      return;
+    }
+
+    const summary = computeAttendanceSummary(event.registrations);
+    const attendees = event.registrations
+      .filter((r) => r.status === "CONFIRMED")
+      .map((r) => ({
+        registrationId: r.id,
+        checkedInAt: r.checkedInAt,
+        participant: {
+          id: r.user.id,
+          email: r.user.email,
+        },
+      }));
+
+    res.status(200).json({
+      event: {
+        id: event.id,
+        title: event.title,
+        startsAt: event.startsAt,
+        capacity: event.capacity,
+      },
+      summary,
+      attendees,
+    });
+  } catch (e) {
+    next(e);
+  }
 });
 
 // ---------------------------------------------------------------------------

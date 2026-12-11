@@ -1,4 +1,4 @@
-# SRS — Event Registration and Attendance System (v2.0)
+# SRS — Event Registration and Attendance System (v3.0)
 
 ## 1. Context and problem
 A university department runs workshops and talks with limited seating. Registrations are currently handled through messages or spreadsheets, which leads to duplicate sign-ups, overbooking, and no reliable view for organizers. The product lets organizers publish events with a limited capacity and lets participants register for them, with strict capacity control. Sprint 2 adds cancellation, a waiting list with FIFO promotion, event editing, and registration deadlines. Sprint 3 adds attendance check-in and attendance reporting.
@@ -45,13 +45,13 @@ Excluded: payments, emails and notifications, self-registration of accounts, pas
 ## 6. Non-functional requirements
 | ID | Requirement and measurable target | Verification method | Established / verified |
 |---|---|---|---|
-| NFR-01 | Any request to a protected endpoint without a valid session returns 401 and a body that contains no private data (no draft, no registration, no user data) | API test calling every protected endpoint without a cookie/token | Sprint 1 / Sprint 1, re-run in Sprint 2 & Sprint 3 |
+| NFR-01 | Any request to a protected endpoint without a valid session returns 401 and a body that contains no private data (no draft, no registration, no user data) | API test calling all 15 protected endpoints without a cookie/token | Sprint 1 / Sprint 1, re-run in Sprint 2 & Sprint 3 (`REG-S3-01`) |
 | NFR-02 | Passwords are stored only as argon2id hashes; no plaintext password exists in the database | Integration test: the stored hash starts with `$argon2id$` and differs from the password | Sprint 1 / Sprint 1 |
 | NFR-03 | With 20 simultaneous registration requests from 20 distinct participants for the last remaining place, exactly 1 request succeeds (201), 19 receive 409 EVENT_FULL, and confirmed registrations equal the capacity | Integration test on the real PostgreSQL database with `Promise.all` (no mock) | Sprint 1 / Sprint 1 & Sprint 2 |
-| NFR-04 | Data survives a restart: the number of events and registrations after restarting the API and the database container equals the number before | Documented manual procedure with before/after counts (Sprint 1); repeated on Cloud Run (Lab 5 & Deliverable 2) | Sprint 1, Lab 5, Sprint 2 |
-| NFR-05 | No secret is stored in Git: `.env` is not tracked, `.env.example` contains placeholders only | Release check: `git ls-files` lists no `.env`; manual review of `.env.example` | Sprint 1 / Sprint 1, re-verified Sprint 2 |
+| NFR-04 | Data survives a restart: the number of events and registrations after restarting the API and the database container equals the number before | Documented manual procedure with before/after counts (Sprint 1); repeated on Cloud Run (Lab 5, Deliverable 2, Final Release) | Sprint 1, Lab 5, Sprint 2, Sprint 3 |
+| NFR-05 | No secret is stored in Git: `.env` is not tracked, `.env.example` contains placeholders only | Release check: `git ls-files` lists no `.env`; manual review of `.env.example` | Sprint 1 / Sprint 1, re-verified Sprint 2 & Sprint 3 |
 | NFR-06 | A session expires after 8 hours; an expired or logged-out session cookie/token is rejected with 401 | Integration test: set `expiresAt` in the past, then call `/api/auth/me`; call `/api/auth/me` with a logged-out session | Sprint 1 / Sprint 1 |
-| NFR-07 | Error responses never contain a stack trace, SQL text or password hash | API test: provoke validation and server errors and inspect the response bodies | Sprint 1 / Sprint 2 & Sprint 3 regression |
+| NFR-07 | Error responses never contain a stack trace, SQL text or password hash | API test: provoke validation, pool/DB 503, and server errors and inspect the response bodies | Sprint 1 / Sprint 2 & Sprint 3 (`REG-S3-02`, `REG-S3-03`) |
 
 ## 7. Assumptions, decisions, questions
 
@@ -79,6 +79,8 @@ Excluded: payments, emails and notifications, self-registration of accounts, pas
 | D-14 | Capacity reduction when waitlist exceeds new 20% cap | Existing `WAITLISTED` entries are preserved; new waitlist additions are blocked until `waitlistedCount < floor(0.2 * capacity)` | Avoids silently dropping waitlisted participants when organizer lowers capacity |
 | D-15 | Registration deadline (`FR-10`) | Optional `registrationDeadline` (`<= startsAt`); registrations and waitlist requests after `registrationDeadline` return `409 REGISTRATION_CLOSED`. Does not block organizer edits or check-ins | Allows events without a separate cutoff while enforcing cutoff when set |
 | D-16 | Check-in eligibility (`FR-11`) | Organizer of an event may check in a `CONFIRMED` registration (`409 NOT_CONFIRMED` for `WAITLISTED`/`CANCELLED`; `409 ALREADY_CHECKED_IN` on repeat; `409 EVENT_NOT_PUBLISHED` for drafts) | Ensures attendance only counts confirmed participants on published events |
+| D-17 | Interactive Web Portal (`DEF-01`) | Browser web frontend served at `GET /` (`src/server/ui.ts`) consuming the authenticated API via `httpOnly` cookie session, preserving `"A4D Event Registration API"` markup for health/smoke probes | Resolves `DEF-01` cleanly inside the modular monolith without modifying existing REST API contracts |
+| D-18 | Database pool/connection fault handling (`DEF-02`) | Transient Prisma connection/pool errors (`P2024`, `P1001`, `P1002`, `P1008`, `P1017`, `P2028`, `PrismaClientInitializationError`) return `503 SERVICE_UNAVAILABLE` and malformed JSON returns `400 INVALID_JSON`; generic `500 INTERNAL_ERROR` strips internal messages | Resolves `DEF-02` and guarantees `NFR-07` zero-leak behavior under pool exhaustion |
 
 ### Additional assumptions (preserved from v1.0)
 | ID | Assumption |
@@ -96,3 +98,4 @@ Excluded: payments, emails and notifications, self-registration of accounts, pas
 |---|---|---|---|
 | 1.0 | 2026-11-06 | A & B | Sprint 1 baseline SRS |
 | 2.0 | 2026-12-10 | B | Resolved `Q-01` and added Sprint 2/3 decisions `D-12`–`D-16` prior to Sprint 2 implementation |
+| 3.0 | 2026-12-11 | B | Final Sprint 3 SRS: added `D-17` (`DEF-01` Web UI), `D-18` (`DEF-02` 503 handling), and Sprint 3 `NFR-01`–`NFR-07` verification updates |
