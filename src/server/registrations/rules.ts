@@ -70,3 +70,46 @@ export function canCheckIn(input: {
   if (input.checkedInAt !== null) return "ALREADY_CHECKED_IN";
   return "OK";
 }
+
+export type AttendanceSummary = {
+  confirmedCount: number;
+  checkedInCount: number;
+  absentCount: number;
+  waitlistedCount: number;
+  cancelledCount: number;
+  attendanceRate: number;
+};
+
+// F-12 / FR-12: compute attendance summary counts & safe percentage rate (0..100).
+export function computeAttendanceSummary(
+  registrations: ReadonlyArray<{ status: string; checkedInAt: Date | null }>,
+): AttendanceSummary {
+  let confirmedCount = 0;
+  let checkedInCount = 0;
+  let waitlistedCount = 0;
+  let cancelledCount = 0;
+
+  for (const r of registrations) {
+    if (r.status === "CONFIRMED") {
+      confirmedCount += 1;
+      if (r.checkedInAt !== null) checkedInCount += 1;
+    } else if (r.status === "WAITLISTED") {
+      waitlistedCount += 1;
+    } else if (r.status === "CANCELLED") {
+      cancelledCount += 1;
+    }
+  }
+
+  const absentCount = confirmedCount - checkedInCount;
+  const attendanceRate =
+    confirmedCount === 0 ? 0 : Number(((checkedInCount / confirmedCount) * 100).toFixed(2));
+
+  return {
+    confirmedCount,
+    checkedInCount,
+    absentCount,
+    waitlistedCount,
+    cancelledCount,
+    attendanceRate,
+  };
+}
