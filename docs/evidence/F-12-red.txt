@@ -1,0 +1,137 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.0 [39m[90mC:/Users/imano/A4D-Event-Registration[39m
+
+ [31m❯[39m tests/integration/attendance.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 1012[2mms[22m[39m
+   [31m❯[39m TEST-1202..1205 / F-12: Attendance Report [2m(4)[22m
+[31m     [31m×[31m TEST-1202 / AC-1201, AC-1205: owner gets accurate summary, attendee order, and privacy[39m[32m 87[2mms[22m[39m
+[31m     [31m×[31m TEST-1203 / AC-1202: event with zero registrations returns 0s and attendanceRate 0[39m[32m 21[2mms[22m[39m
+     [32m✓[39m TEST-1204 / AC-1203: non-owner organizer, unknown UUID, and malformed id return identical 404[32m 40[2mms[22m[39m
+[31m     [31m×[31m TEST-1205 / AC-1204: participant gets 403, anonymous gets 401[39m[32m 19[2mms[22m[39m
+ [31m❯[39m tests/unit/attendance-unit.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[32m 12[2mms[22m[39m
+   [31m❯[39m TEST-1201 / AC-1201, AC-1202: computeAttendanceSummary unit tests (F-12) [2m(3)[22m
+[31m     [31m×[31m handles zero registrations cleanly without NaN (attendanceRate: 0)[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m computes counts and attendanceRate accurately with mixed statuses[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m rounds non-integer attendance percentages to 2 decimal places[39m[32m 1[2mms[22m[39m
+node.exe : 
+Au caractère Ligne:1 : 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 6 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/integration/attendance.test.ts[2m > [22mTEST-1202..1205 / F-12: Attendance 
+Report[2m > [22mTEST-1202 / AC-1201, AC-1205: owner gets accurate summary, attendee order, and privacy
+[31m[1mAssertionError[22m: expected 404 to be 200 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/attendance.test.ts:[2m89:24[22m[39m
+    [90m 87|[39m
+    [90m 88|[39m     const res = await request(app).get(`/api/events/${ev.id}/attendanc…
+    [90m 89|[39m     [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m200[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m 90|[39m     expect(res.body.event).toMatchObject({ id: ev.id, title: ev.title,…
+    [90m 91|[39m     [34mexpect[39m(res[33m.[39mbody[33m.[39msummary)[33m.[39m[34mtoEqual[39m({
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/attendance.test.ts[2m > [22mTEST-1202..1205 / F-12: Attendance 
+Report[2m > [22mTEST-1203 / AC-1202: event with zero registrations returns 0s and attendanceRate 0
+[31m[1mAssertionError[22m: expected 404 to be 200 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/attendance.test.ts:[2m110:24[22m[39m
+    [90m108|[39m     [35mconst[39m ev [33m=[39m [35mawait[39m 
+[34mcreateEvent[39m(org1[33m.[39mid[33m,[39m [34m5[39m)[33m;[39m
+    [90m109|[39m     const res = await request(app).get(`/api/events/${ev.id}/attendanc…
+    [90m110|[39m     [34mexpect[39m(res[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m200[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m111|[39m     [34mexpect[39m(res[33m.[39mbody[33m.[39msummary)[33m.[39m[34mtoEqual[39m({
+    [90m112|[39m       confirmedCount[33m:[39m [34m0[39m[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/attendance.test.ts[2m > [22mTEST-1202..1205 / F-12: Attendance 
+Report[2m > [22mTEST-1205 / AC-1204: participant gets 403, anonymous gets 401
+[31m[1mAssertionError[22m: expected 404 to be 403 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 403[39m
+[31m+ 404[39m
+
+[36m [2m❯[22m tests/integration/attendance.test.ts:[2m137:108[22m[39m
+    [90m135|[39m   it("TEST-1205 / AC-1204: participant gets 403, anonymous gets 401", …
+    [90m136|[39m     [35mconst[39m ev [33m=[39m [35mawait[39m 
+[34mcreateEvent[39m(org1[33m.[39mid[33m,[39m [34m5[39m)[33m;[39m
+    [90m137|[39m     expect((await request(app).get(`/api/events/${ev.id}/attendance`).…
+    [90m   |[39m                                                                                                     
+       [31m^[39m
+    [90m138|[39m     expect((await request(app).get(`/api/events/${ev.id}/attendance`))…
+    [90m139|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/attendance-unit.test.ts[2m > [22mTEST-1201 / AC-1201, AC-1202: 
+computeAttendanceSummary unit tests (F-12)[2m > [22mhandles zero registrations cleanly without NaN (attendanceRate: 
+0)
+[31m[1mTypeError[22m: computeAttendanceSummary is not a function[39m
+[36m [2m❯[22m tests/unit/attendance-unit.test.ts:[2m6:12[22m[39m
+    [90m  4|[39m describe("TEST-1201 / AC-1201, AC-1202: computeAttendanceSummary unit …
+    [90m  5|[39m   it("handles zero registrations cleanly without NaN (attendanceRate: …
+    [90m  6|[39m     [34mexpect[39m([34mcomputeAttendanceSummary[39m([]))[33m.[39m[34mtoEqual[39m({
+    [90m   |[39m            [31m^[39m
+    [90m  7|[39m       confirmedCount[33m:[39m [34m0[39m[33m,[39m
+    [90m  8|[39m       checkedInCount[33m:[39m [34m0[39m[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/attendance-unit.test.ts[2m > [22mTEST-1201 / AC-1201, AC-1202: 
+computeAttendanceSummary unit tests (F-12)[2m > [22mcomputes counts and attendanceRate accurately with mixed statuses
+[31m[1mTypeError[22m: computeAttendanceSummary is not a function[39m
+[36m [2m❯[22m tests/unit/attendance-unit.test.ts:[2m27:12[22m[39m
+    [90m 25|[39m     ][33m;[39m
+    [90m 26|[39m
+    [90m 27|[39m     [34mexpect[39m([34mcomputeAttendanceSummary[39m(rows))[33m.[39m[34mtoEqual[39m({
+    [90m   |[39m            [31m^[39m
+    [90m 28|[39m       confirmedCount[33m:[39m [34m4[39m[33m,[39m
+    [90m 29|[39m       checkedInCount[33m:[39m [34m3[39m[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/attendance-unit.test.ts[2m > [22mTEST-1201 / AC-1201, AC-1202: 
+computeAttendanceSummary unit tests (F-12)[2m > [22mrounds non-integer attendance percentages to 2 decimal places
+[31m[1mTypeError[22m: computeAttendanceSummary is not a function[39m
+[36m [2m❯[22m tests/unit/attendance-unit.test.ts:[2m44:12[22m[39m
+    [90m 42|[39m       { status[33m:[39m [32m"CONFIRMED"[39m[33m,[39m checkedInAt[33m:[39m [35mnull[39m 
+}[33m,[39m
+    [90m 43|[39m     ][33m;[39m
+    [90m 44|[39m     [34mexpect[39m([34mcomputeAttendanceSummary[39m(rows)[33m.[39mattendanceRate)[33m.[39m[
+34mtoBe[39m([34m33.33[39m)[33m;[39m
+    [90m   |[39m            [31m^[39m
+    [90m 45|[39m   })[33m;[39m
+    [90m 46|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 16:39:29
+[2m   Duration [22m 3.02s[2m (tests 44%, import 44%, transform 9%, setup 2%, worker 1%)[22m
+
+[2m    Isolate [22m [33m2 workers spawned[39m[2m · ~296ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~296ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
