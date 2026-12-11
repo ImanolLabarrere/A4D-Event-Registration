@@ -51,9 +51,13 @@ An authenticated organizer views the attendance summary and attendee breakdown f
 | TEST-1205 | AC-1204 | API | Participant; Anonymous | `GET /api/events/:id/attendance` | `403`; `401` |
 
 ## 7. Definition of Done
-Scheduled for full implementation, RED -> GREEN TDD evidence, regression tests, teammate PR review, and live GCP deployment by **13 December 2026**.
+**IMPLEMENTED & VERIFIED (`v3.0`, 2026-12-11):**
+- Implemented `computeAttendanceSummary` (`src/server/registrations/rules.ts`) and `GET /api/events/:id/attendance` (`src/server/events/router.ts`).
+- Executed TDD suite `TEST-1201..1205` (`tests/unit/attendance-unit.test.ts` + `tests/integration/attendance.test.ts`, 7/7 tests passing) with saved RED (`docs/evidence/F-12-red.txt`) and GREEN (`docs/evidence/F-12-green.txt`) evidence.
+- Verified end-to-end inside `tests/integration/regression-sprint3.test.ts` (`REG-S3-01`, `REG-S3-03`, `REG-S3-04`) and interactive Web UI (`src/server/ui.ts`, Playwright `E2E-05`).
 
 ## Revision history
 | Version | Date | Author | Justification |
 |---|---|---|---|
 | 1.0 | 2026-12-10 | B | Initial Sprint 3 contract authored in Deliverable 2 prior to implementation |
+| 1.1 | 2026-12-11 | B | Implemented `F-12`, captured RED/GREEN TDD evidence (`TEST-1201..1205`), and verified in UI/regression |
